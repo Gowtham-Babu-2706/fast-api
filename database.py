@@ -1,7 +1,6 @@
-
 import os
-
 from dotenv import load_dotenv
+
 from sqlalchemy.ext.asyncio import (
     create_async_engine,
     async_sessionmaker,
@@ -15,7 +14,7 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 if not DATABASE_URL:
     raise RuntimeError("DATABASE_URL is missing")
 
-# Convert PostgreSQL SSL parameters for asyncpg
+# Neon PostgreSQL SSL configuration
 DATABASE_URL = (
     DATABASE_URL
     .replace("sslmode=require", "ssl=require")
